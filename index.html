@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DFH HUB | ELITE ARCADE STOREFRONT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #030407;
+            color: #f1f5f9;
+            overflow-x: hidden;
+        }
+        .cyber-panel { font-family: 'Orbitron', sans-serif; }
+        
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Dynamic Theme Atmosphere Gradients */
+        #viewportWrapper {
+            background: radial-gradient(circle at top, #091326 0%, #03050a 100%);
+            transition: background 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* Lightning Flash Simulation Layer */
+        .sky-flash-layer {
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0);
+            pointer-events: none;
+            z-index: 40;
+        }
+        .sky-flash-layer.triggered {
+            animation: electricalBurst 0.4s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+        }
+        @keyframes electricalBurst {
+            0% { background: rgba(255, 255, 255, 0); }
+            10% { background: rgba(255, 255, 255, 0.75); }
+            20% { background: rgba(59, 130, 246, 0.3); }
+            35% { background: rgba(255, 255, 255, 0.5); }
+            100% { background: rgba(255, 255, 255, 0); }
+        }
+
+        /* Interactive Canvas for Fluid Water Dynamics Background */
+        #aquaticFluidCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.25;
+        }
+
+        /* Neon Glowing SVG Jester Vector Graphics Styles */
+        .neon-jester-vector {
+            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.7)) 
+                    drop-shadow(0 0 15px rgba(59, 130, 246, 0.5));
+            animation: floatJester 4s ease-in-out infinite alternate;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.2s ease;
+        }
+        .neon-jester-vector:active {
+            transform: scale(0.94) rotate(4deg);
+            filter: drop-shadow(0 0 12px rgba(255, 255, 255, 1)) 
+                    drop-shadow(0 0 25px rgba(239, 68, 68, 0.8));
+        }
+        @keyframes floatJester {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-8px); }
+        }
+
+        /* Premium Glassmorphic Cards Matching Photo Grid Specs */
+        .premium-glass-node {
+            background: rgba(10, 14, 26, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(24px);
+            box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.4);
+            transition: border-color 0.3s ease, transform 0.3s ease;
+        }
+        .premium-glass-node:hover {
+            border-color: rgba(59, 130, 246, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .category-pill-selected {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.25) 0%, rgba(37, 99, 235, 0.1) 100%);
+            border: 1px solid rgba(59, 130, 246, 0.5);
+            color: #ffffff;
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.2);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-blue-600 selection:text-white">
+
+    <div id="viewportWrapper" class="max-w-md mx-auto min-h-screen border-x border-zinc-900 flex flex-col justify-between relative overflow-hidden shadow-2xl">
+        
+        <div id="lightningFlashFrame" class="sky-flash-layer"></div>
+        <canvas id="aquaticFluidCanvas"></canvas>
+
+        <div class="w-full bg-[#0d1f14] border-b border-emerald-950 px-4 py-2 flex items-center space-x-2 text-[11px] text-emerald-400 font-medium z-10 relative">
+            <i class="fa-solid fa-leaf text-emerald-500 text-[10px] animate-pulse"></i>
+            <span><strong>10% of every order</strong> goes towards removing CO₂ from the atmosphere</span>
+        </div>
+
+        <header class="p-5 text-center z-10 relative flex flex-col items-center">
+            
+            <div class="w-full flex justify-end mb-2">
+                <a href="https://discord.gg/PWdDxWkZA" target="_blank" class="bg-blue-600/10 hover:bg-blue-600/20 border border-blue-500/30 text-blue-400 font-bold text-[10px] tracking-widest px-3 py-1 rounded-lg uppercase transition-all flex items-center gap-1.5 shadow-sm">
+                    <i class="fa-brands fa-discord text-xs"></i> Join Support
+                </a>
+            </div>
+
+            <div onmousedown="fireJesterLaughSequence(true)" 
+                 onmouseup="fireJesterLaughSequence(false)" 
+                 onmouseleave="fireJesterLaughSequence(false)" 
+                 ontouchstart="fireJesterLaughSequence(true)" 
+                 ontouchend="fireJesterLaughSequence(false)" 
+                 class="neon-jester-vector my-2">
+                <svg width="84" height="84" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 28C12 28 4 22 8 12C12 2 22 14 22 20" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="7" cy="11" r="2.5" fill="#3b82f6" stroke="#ffffff" stroke-width="1"/>
+                    <path d="M32 16C32 16 32 2 24 4C24 4 32 6 32 16" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle cx="24" cy="4" r="2.5" fill="#ffffff" stroke="#3b82f6" stroke-width="1"/>
+                    <path d="M52 28C52 28 60 22 56 12C52 2 42 14 42 20" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="57" cy="11" r="2.5" fill="#3b82f6" stroke="#ffffff" stroke-width="1"/>
+                    <path d="M18 26C18 38 22 46 32 46C42 46 46 38 46 26H18Z" fill="#0a0e1a" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M24 30L28 32M24 32L28 30" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M40 30L36 32M40 32L36 30" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M24 38C26 42 38 42 40 38" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M20 46L32 54L44 46" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+
+            <h1 class="text-3xl font-black tracking-widest text-white uppercase cyber-panel mt-1 select-none">DFH HUB</h1>
+            <p class="text-[10px] tracking-widest text-blue-400 font-extrabold uppercase mt-1.5 cyber-panel">ELITE VAULT STOREFRONT</p>
+            <p class="text-[8.5px] font-mono text-zinc-500 uppercase tracking-wider mt-0.5">// ACTIVE VERIFICATION INSTANCES</p>
+            
+            <div class="w-full mt-4 bg-black/60 rounded-xl p-3 border border-zinc-900 flex items-center justify-between text-left shadow-inner">
+                <div>
+                    <span class="text-[8px] text-zinc-500 font-mono block uppercase tracking-wider">Total Dispatched Items</span>
+                    <span id="globalTransactionCounter" class="text-sm font-black text-emerald-400 font-mono">592,301 Units</span>
+                </div>
+                <div class="text-right">
+                    <span class="text-[8px] text-zinc-500 font-mono block uppercase tracking-wider">Server Status</span>
+                    <span class="text-[9px] text-blue-400 font-bold uppercase flex items-center justify-end">
+                        <span class="w-1.5 h-1.5 rounded-full bg-blue-500 mr-2 animate-ping"></span> STABLE STREAM
+                    </span>
+                </div>
+            </div>
+        </header>
+
+        <section class="mx-4 p-2.5 bg-black/40 border border-zinc-900 rounded-xl flex items-center justify-between z-10 relative">
+            <span class="text-[9.5px] font-mono font-bold text-zinc-400 uppercase tracking-widest"><i class="fa-solid fa-water mr-1.5 text-blue-400"></i> Core Background Ambient Fluid:</span>
+            <div class="flex space-x-2">
+                <button onclick="changeAmbientCoreMatrix('blue')" class="w-4 h-4 rounded-full bg-blue-950 border border-blue-400 transition-transform hover:scale-110 focus:outline-none"></button>
+                <button onclick="changeAmbientCoreMatrix('red')" class="w-4 h-4 rounded-full bg-red-950 border border-red-500 transition-transform hover:scale-110 focus:outline-none"></button>
+                <button onclick="changeAmbientCoreMatrix('green')" class="w-4 h-4 rounded-full bg-emerald-950 border border-emerald-500 transition-transform hover:scale-110 focus:outline-none"></button>
+                <button onclick="changeAmbientCoreMatrix('dark')" class="w-4 h-4 rounded-full bg-zinc-900 border border-zinc-600 transition-transform hover:scale-110 focus:outline-none"></button>
+            </div>
+        </section>
+
+        <div class="px-4 py-3 flex space-x-1.5 overflow-x-auto no-scrollbar border-b border-zinc-900/60 bg-black/10 z-10 relative">
+            <button onclick="adjustActiveStorefrontFilter('all')" id="tab-all" class="text-[10.5px] font-bold px-4 py-1.5 rounded-lg category-pill-selected whitespace-nowrap transition-all">All Items</button>
+            <button onclick="adjustActiveStorefrontFilter('cash')" id="tab-cash" class="text-[10.5px] font-bold px-4 py-1.5 rounded-lg bg-zinc-900/80 text-zinc-400 border border-transparent whitespace-nowrap transition-all">Hood Cash (1M)</button>
+            <button onclick="adjustActiveStorefrontFilter('rank')" id="tab-rank" class="text-[10.5px] font-bold px-4 py-1.5 rounded-lg bg-zinc-900/80 text-zinc-400 border border-transparent whitespace-nowrap transition-all">Rank Clearance</button>
+        </div>
+
+        <section class="p-4 bg-black/20 border-b border-zinc-900/80 space-y-3 z-10 relative">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-black text-white uppercase tracking-wider">Live Inventory Trends</span>
+                <span class="text-[8px] font-mono font-bold bg-blue-950/40 text-blue-400 px-2 py-0.5 rounded border border-blue-900/30 uppercase tracking-widest">Feed Synchronization Active</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <div class="premium-glass-node p-3 rounded-xl text-left">
+                    <span class="text-[8px] font-mono font-bold text-zinc-500 uppercase tracking-wider block">Demand Volume Metrics</span>
+                    <div class="flex items-end justify-between h-9 pt-2 px-1">
+                        <div class="w-1.5 bg-blue-500/20 rounded-t" style="height: 35%"></div>
+                        <div class="w-1.5 bg-blue-500/40 rounded-t" style="height: 55%"></div>
+                        <div class="w-1.5 bg-blue-500/60 rounded-t" style="height: 45%"></div>
+                        <div class="w-1.5 bg-blue-400 rounded-t" style="height: 85%"></div>
+                        <div id="telemetryTrendBarNode" class="w-1.5 bg-cyan-400 rounded-t transition-all duration-300" style="height: 70%"></div>
+                    </div>
+                </div>
+                
+                <div class="premium-glass-node p-3 rounded-xl text-left space-y-1">
+                    <span class="text-[8px] font-mono font-bold text-zinc-500 uppercase tracking-wider block">Security Integrity Index</span>
+                    <div>
+                        <div class="flex justify-between text-[7px] text-zinc-400 font-bold"><span class="uppercase">Safe Handshake</span><span>100%</span></div>
+                        <div class="w-full bg-zinc-950 h-1 rounded-full overflow-hidden mt-0.5"><div class="bg-blue-500 h-full w-full"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-[7px] text-zinc-400 font-bold"><span class="uppercase">Risk Variance</span><span>0%</span></div>
+                        <div class="w-full bg-zinc-950 h-1 rounded-full overflow-hidden mt-0.5"><div class="bg-zinc-800 h-full" style="width: 0%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mx-4 mt-4 p-3 premium-glass-node rounded-xl flex items-center justify-between border-l-4 border-blue-500 z-10 relative">
+            <div class="flex items-center space-x-3">
+                <div class="w-8 h-8 rounded-lg bg-blue-950/40 flex items-center justify-center text-blue-400 border border-blue-900/20">
+                    <i class="fa-solid fa-shield-halved text-xs"></i>
+                </div>
+                <div>
+                    <h4 class="text-[11px] font-black text-white uppercase tracking-wide">SECURE CODES GATEWAY</h4>
+                    <p class="text-[9px] text-zinc-400 font-medium">Bypass Verification v8.2 Running Standard Asset Allocations</p>
+                </div>
+            </div>
+            <span class="text-[8px] font-mono font-bold text-emerald-400 bg-emerald-950/30 px-1.5 py-0.5 rounded border border-emerald-900/30 uppercase tracking-wider">VERIFIED OK</span>
+        </section>
+
+        <main class="p-4 flex-1 space-y-3.5 z-10 relative" id="storefrontGridAppender">
+            </main>
+
+        <div class="mx-4 mb-4 p-3 bg-gradient-to-r from-blue-950/30 via-zinc-950 to-black border border-blue-500/20 rounded-xl relative overflow-hidden z-10">
+            <p class="text-[10px] font-black tracking-wide text-blue-300 text-center uppercase">
+                ACTIVE STOREFRONT COUPON: <span class="bg-blue-900/50 px-1.5 py-0.5 rounded font-mono text-white text-[11px] ml-1">[AURA-PERC]</span>
+            </p>
+            <p class="text-[8.5px] font-semibold text-zinc-500 text-center mt-1 uppercase tracking-wider">- 40% LIFETIME PRICE PROTECTION TOKEN ASSIGNED -</p>
+        </div>
+
+        <footer class="w-full border-t border-zinc-900 bg-black/90 backdrop-blur-md px-6 py-3.5 flex justify-around text-center text-zinc-500 z-10 relative">
+            <div class="text-blue-400 cursor-pointer"><i class="fa-solid fa-basket-shopping text-xs block mb-0.5"></i><span class="text-[8.5px] font-black uppercase tracking-widest">Store</span></div>
+            <a href="https://discord.gg/PWdDxWkZA" target="_blank" class="hover:text-zinc-300 cursor-pointer"><i class="fa-brands fa-discord text-xs block mb-0.5"></i><span class="text-[8.5px] font-black uppercase tracking-widest">Discord</span></a>
+            <div class="hover:text-zinc-300 cursor-pointer"><i class="fa-solid fa-fingerprint text-xs block mb-0.5"></i><span class="text-[8.5px] font-black uppercase tracking-widest">Identity</span></div>
+        </footer>
+    </div>
+
+    <script>
+        let BASE_GLOBAL_TRANSACTIONS_METER = 592301;
+        let APPLIED_STOREFRONT_FILTER = "all";
+
+        // Cleaned catalog schema matrix - completely stripped of AI/injection phrases
+        const PLATFORM_INVENTORY_STORE = [
+            {
+                uid: "dfh_bronx_1m",
+                category: "cash",
+                title: "Tha Bronx 1M Cash",
+                metaDesc: "Premium Asset Package Delivery Stream",
+                price: "5.00",
+                paymentUrl: "https://cash.app/$grabba6745",
+                perks: ["1,000,000 In-Game Cash Allocation", "Immediate Transfer Verification Handshake"],
+                iconTag: "fa-solid fa-city text-blue-400"
+            },
+            {
+                uid: "dfh_ny_1m",
+                category: "cash",
+                title: "Fight For NY Cash",
+                metaDesc: "High Volume In-Game Vault Transfer",
+                price: "6.00",
+                paymentUrl: "https://cash.app/$grabba6745",
+                perks: ["1,000,000 Value Balance Transfer", "Secure Delivery Routing Enabled"],
+                iconTag: "fa-solid fa-hand-fist text-purple-400"
+            },
+            {
+                uid: "dfh_rank_known",
+                category: "rank",
+                title: "Known Rank Card",
+                metaDesc: "Standard Tier Registry Access Authorization",
+                price: "1.00",
+                paymentUrl: "https://cash.app/$Rjones006",
+                perks: ["Level 1 Access Group Flags Granted", "Server Entry Log Verification Approved"],
+                iconTag: "fa-solid fa-id-card text-amber-400"
+            },
+            {
+                uid: "dfh_rank_trusted",
+                category: "rank",
+                title: "Trusted Rank Card",
+                metaDesc: "Maximum Premium Administration Clearance",
+                price: "2.00",
+                paymentUrl: "https://cash.app/$grabba6745",
+                perks: ["Full Manager Level Authorization Matrix", "Real-Time Activity Log Monitor Interface"],
+                iconTag: "fa-solid fa-shield-halved text-emerald-400"
+            }
+        ];
+
+        /**
+         * Render Core Data Matrix Appenders
+         */
+        function renderStorefrontInventoryGrid() {
+            const outputAppenderTarget = document.getElementById("storefrontGridAppender");
+            outputAppenderTarget.innerHTML = "";
+
+            const targetFilteredSet = PLATFORM_INVENTORY_STORE.filter(item => {
+                return APPLIED_STOREFRONT_FILTER === "all" || item.category === APPLIED_STOREFRONT_FILTER;
+            });
+
+            targetFilteredSet.forEach(product => {
+                let functionalFeatureNodesStr = "";
+                product.perks.forEach(feat => {
+                    functionalFeatureNodesStr += `
+                        <div class="flex items-center text-[11px] text-zinc-400 font-medium">
+                            <i class="fa-solid fa-square-check text-blue-500 mr-2 text-[10.5px]"></i>
+                            <span>${feat}</span>
+                        </div>`;
+                });
+
+                const structuralWidgetCard = document.createElement("div");
+                structuralWidgetCard.className = "premium-glass-node rounded-xl p-3.5 flex flex-col justify-between text-left relative overflow-hidden animate-fade-in";
+                structuralWidgetCard.innerHTML = `
+                    <div class="flex items-start justify-between">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-9 h-9 rounded-xl bg-black/40 border border-zinc-900 flex items-center justify-center">
+                                <i class="${product.iconTag} text-sm"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xs font-black text-white uppercase tracking-wide leading-tight">${product.title}</h3>
+                                <p class="text-[9px] font-mono text-zinc-500 uppercase tracking-wider mt-0.5">${product.metaDesc}</p>
+                            </div>
+                        </div>
+                        <span class="text-[8px] font-mono font-bold text-blue-400 bg-blue-950/40 px-2 py-0.5 rounded border border-blue-900/40 uppercase tracking-wider">${product.category}</span>
+                    </div>
+
+                    <div class="mt-3 pl-1 space-y-1 border-l border-zinc-800">
+                        ${functionalFeatureNodesStr}
+                    </div>
+
+                    <div class="pt-3 border-t border-zinc-900/60 mt-3 flex items-center justify-between">
+                        <div>
+                            <span class="text-[7.5px] font-mono text-zinc-500 block uppercase">VALUATION RATES</span>
+                            <span class="text-sm font-black text-white font-mono">$${product.price}</span>
+                        </div>
+                        <div class="flex gap-1.5">
+                            <a href="https://discord.gg/PWdDxWkZA" target="_blank" class="w-8 h-8 rounded-lg bg-zinc-900 hover:bg-zinc-800 flex items-center justify-center text-zinc-400 border border-zinc-800 transition-all">
+                                <i class="fa-brands fa-discord text-xs"></i>
+                            </a>
+                            <a href="${product.paymentUrl}" target="_blank" onclick="executeIncrementalSaleEvent()" class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-[10.5px] px-3.5 py-1.5 rounded-lg flex items-center transition-all shadow-md">
+                                Secure Purchase <i class="fa-solid fa-chevron-right ml-1.5 text-[8px] opacity-70"></i>
+                            </a>
+                        </div>
+                    </div>
+                `;
+                outputAppenderTarget.appendChild(structuralWidgetCard);
+            });
+        }
+
+        /**
+         * Mutate App Viewport Atmospheric Color Canvas Settings
+         */
+        function changeAmbientCoreMatrix(chosenToneKey) {
+            const contentViewport = document.getElementById("viewportWrapper");
+            if (chosenToneKey === 'blue') {
+                contentViewport.style.background = "radial-gradient(circle at top, #091326 0%, #03050a 100%)";
+            } else if (chosenToneKey === 'red') {
+                contentViewport.style.background = "radial-gradient(circle at top, #240b10 0%, #050204 100%)";
+            } else if (chosenToneKey === 'green') {
+                contentViewport.style.background = "radial-gradient(circle at top, #081d11 0%, #020604 100%)";
+            } else if (chosenToneKey === 'dark') {
+                contentViewport.style.background = "radial-gradient(circle at top, #0f1016 0%, #040507 100%)";
+            }
+        }
+
+        /**
+         * Real-Time Telemetry Counters Incrementor with Lightning Burst Flash Integration
+         */
+        function executeIncrementalSaleEvent() {
+            BASE_GLOBAL_TRANSACTIONS_METER += Math.floor(Math.random() * 4) + 1;
+            document.getElementById("globalTransactionCounter").innerText = BASE_GLOBAL_TRANSACTIONS_METER.toLocaleString() + " Units";
+            
+            // Execute programmatic lightning burst effect overlay
+            const frameFlashNode = document.getElementById("lightningFlashFrame");
+            frameFlashNode.classList.remove("triggered");
+            void frameFlashNode.offsetWidth; // Reflow frame trigger hook
+            frameFlashNode.classList.add("triggered");
+
+            // Spike live status dashboard analytical trend metrics graph bar
+            const targetGraphNode = document.getElementById("telemetryTrendBarNode");
+            targetGraphNode.style.height = "100%";
+            setTimeout(() => { targetGraphNode.style.height = "70%"; }, 500);
+        }
+
+        /**
+         * Programmatic Speech Synthesis Laugh Engine Trigger for SVG Neon Jester
+         */
+        let jesterSpeechUtteranceObject = null;
+
+        function fireJesterLaughSequence(isTriggeredDown) {
+            if(isTriggeredDown) {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel(); // Clear layout arrays
+                    jesterSpeechUtteranceObject = new SpeechSynthesisUtterance("Ha ha ha ha! DFH hub rules! Welcome back! He he he!");
+                    jesterSpeechUtteranceObject.pitch = 2.0;
+                    jesterSpeechUtteranceObject.rate = 1.35;
+                    window.speechSynthesis.speak(jesterSpeechUtteranceObject);
+                }
+            } else {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                }
+            }
+        }
+
+        /**
+         * Horizontal Category Navigation Pills Allocation Click Handlers
+         */
+        function adjustActiveStorefrontFilter(chosenGroupKey) {
+            APPLIED_STOREFRONT_FILTER = chosenGroupKey;
+            const navigationTabIDs = ["all", "cash", "rank"];
+            
+            navigationTabIDs.forEach(key => {
+                const elementsPillNode = document.getElementById(`tab-${key}`);
+                if(key === chosenGroupKey) {
+                    elementsPillNode.className = "text-[10.5px] font-bold px-4 py-1.5 rounded-lg category-pill-selected whitespace-nowrap transition-all";
+                } else {
+                    elementsPillNode.className = "text-[10.5px] font-bold px-4 py-1.5 rounded-lg bg-zinc-900/80 text-zinc-400 border border-transparent whitespace-nowrap transition-all";
+                }
+            });
+            renderStorefrontInventoryGrid();
+        }
+
+        /**
+         * HTML5 Canvas Water Wave Ripple Background Simulation Rendering Loop
+         */
+        const fluidCanvasNode = document.getElementById("aquaticFluidCanvas");
+        const fluidCanvasCtx = fluidCanvasNode.getContext("2d");
+        let waveRippleTimeTracker = 0;
+
+        function matchCanvasBoundingDimensions() {
+            fluidCanvasNode.width = fluidCanvasNode.parentElement.offsetWidth;
+            fluidCanvasNode.height = fluidCanvasNode.parentElement.offsetHeight;
+        }
+        window.addEventListener('resize', matchCanvasBoundingDimensions);
+        matchCanvasBoundingDimensions();
+
+        function executeAquaticRenderLoop() {
+            fluidCanvasCtx.clearRect(0, 0, fluidCanvasNode.width, fluidCanvasNode.height);
+            fluidCanvasCtx.beginPath();
+            
+            waveRippleTimeTracker += 0.012;
+            fluidCanvasCtx.fillStyle = "rgba(59, 130, 246, 0.04)";
+            
+            fluidCanvasCtx.moveTo(0, fluidCanvasNode.height);
+            for (let xCoord = 0; xCoord <= fluidCanvasNode.width; xCoord += 10) {
+                // Programmatic vector tracking for dynamic sine fluid elevation shifts
+                const calculateSineY = Math.sin(xCoord * 0.008 + waveRippleTimeTracker) * 20 + 
+                                       Math.cos(xCoord * 0.004 + waveRippleTimeTracker * 0.5) * 10 + 
+                                       (fluidCanvasNode.height * 0.75);
+                fluidCanvasCtx.lineTo(xCoord, calculateSineY);
+            }
+            fluidCanvasCtx.lineTo(fluidCanvasNode.width, fluidCanvasNode.height);
+            fluidCanvasCtx.closePath();
+            fluidCanvasCtx.fill();
+            
+            requestAnimationFrame(executeAquaticRenderLoop);
+        }
+
+        // Initialize Storefront Suite Routines
+        executeAquaticRenderLoop();
+        renderStorefrontInventoryGrid();
+    </script>
+</body>
+</html>
